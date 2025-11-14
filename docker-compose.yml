@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  tinycloud:
+    build: .
+    container_name: tinycloud
+    ports:
+      - "8080:8080"
+    environment:
+      - TINYCLOUD_PORT=8080
+      - TINYCLOUD_HOST=0.0.0.0
+      - TINYCLOUD_DATA_DIR=/data
+      - TINYCLOUD_LOG_LEVEL=INFO
+    volumes:
+      - tinycloud_data:/data
+    restart: unless-stopped
+    networks:
+      - tinycloud_network
+
+volumes:
+  tinycloud_data:
+    driver: local
+
+networks:
+  tinycloud_network:
+    driver: bridge
